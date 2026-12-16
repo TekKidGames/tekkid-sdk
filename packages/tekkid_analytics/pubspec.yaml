@@ -1,0 +1,23 @@
+name: tekkid_analytics
+description: Multi-sink analytics, Crashlytics reporting, and deterministic A/B testing for TekKid SDK.
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.5.0
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_analytics: ^13.0.0
+  firebase_core: ^5.2.0
+  firebase_crashlytics: ^6.0.0
+  meta: ^1.15.0
+  tekkid_core:
+    path: ../tekkid_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

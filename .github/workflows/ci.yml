@@ -1,0 +1,32 @@
+name: TekKid SDK CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Verify all SDK packages
+        run: |
+          set -e
+          for pkg in packages/tekkid_core packages/tekkid_analytics packages/tekkid_ads packages/tekkid_economy packages/tekkid_remote packages/tekkid_growth packages/tekkid_qa; do
+            echo "=== Verifying $pkg ==="
+            (cd "$pkg" && flutter pub get && flutter analyze && flutter test)
+          done

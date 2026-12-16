@@ -1,0 +1,20 @@
+name: tekkid_growth
+description: Priority popup queue and smart rating trigger engine for TekKid SDK.
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.5.0
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.15.0
+  tekkid_core:
+    path: ../tekkid_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
