@@ -16,7 +16,15 @@ Modular, clean-room Flutter studio SDK for **TekKidGames** covering app startup,
 
 ## Installation in a Game App
 
-Add the packages you need via Git dependencies pinned to a release tag (e.g. `v0.1.0`):
+Resolve the 40-char commit SHA of the target release tag first:
+
+```bash
+git ls-remote --tags https://github.com/TekKidGames/tekkid-sdk.git v0.1.0^{}
+```
+
+> **Why commit-SHA pinning?** Inside `tekkid-sdk`, sibling packages reference each other with relative `path: ../tekkid_*` dependencies for clean monorepo testing. When Dart `pub` resolves a `git:` dependency, it converts those internal relative paths to the resolved 40-char commit SHA. Pinning the exact commit SHA of the release tag ensures every direct and transitive reference matches identically.
+
+Add the packages you need via Git dependencies pinned to that SHA (e.g. `v0.1.0` = `cf34ee4aacdb4dadec2ff8afb76448ad17122a43`):
 
 ```yaml
 dependencies:
@@ -24,37 +32,37 @@ dependencies:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_core
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_analytics:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_analytics
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_ads:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_ads
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_economy:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_economy
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_remote:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_remote
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_growth:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_growth
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
   tekkid_qa:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_qa
-      ref: v0.1.0
+      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
 ```
 
 ### Quick Bootstrap
@@ -121,4 +129,4 @@ SDK releases follow semantic versioning (`vX.Y.Z`):
    git tag -a v0.2.0 -m "TekKid SDK v0.2.0"
    git push origin v0.2.0
    ```
-4. Update `ref:` in consumer game `pubspec.yaml` files to `v0.2.0` and run `flutter pub upgrade`.
+4. Resolve the tag's commit SHA (`git rev-parse v0.2.0^{}`) and update `ref:` in consumer game `pubspec.yaml` files before running `flutter pub upgrade`.
