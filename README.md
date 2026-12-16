@@ -11,7 +11,7 @@ Modular, clean-room Flutter studio SDK for **TekKidGames** covering app startup,
 | `tekkid_ads` | Ad provider port (AdMob / AppLovin MAX / Mock), mutual-exclusion fullscreen coordinator, FTUE & frequency capping, App Open ads | `AdProviderPort`, `MockAdProvider`, `FullscreenAdCoordinator`, `AdsPolicyConfig` |
 | `tekkid_economy` | Persistent SKU balances, atomic reward bundles, audit ledger, IAP order history | `InventoryManager`, `RewardBundle`, `LedgerEntry`, `OrderRecord` |
 | `tekkid_remote` | Unified Firebase Remote Config with local QA overrides, primary+fallback CDN downloader, safe ZIP bundle extractor | `RemoteConfigManager`, `AssetCdnManager` |
-| `tekkid_growth` | Priority-ordered sequential popup queue, smart Rate-Us eligibility engine | `PopupQueueManager`, `PopupRequest`, `SmartRatingManager` |
+| `tekkid_growth` | Priority-ordered sequential popup queue with flow locks & suppression, campaign reminder cadence engine, smart Rate-Us eligibility engine | `PopupQueueManager`, `PopupRequest`, `CampaignReminderManager`, `CampaignReminderPolicy`, `SmartRatingManager` |
 | `tekkid_qa` | Reusable 4-tab in-app QA inspector (Health, Live Analytics, Logs, Custom Game Actions) | `TekKidQaPanel`, `TekKidQaAction` |
 
 ## Installation in a Game App
