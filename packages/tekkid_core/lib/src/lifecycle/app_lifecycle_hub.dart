@@ -1,11 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 /// Event emitted when the app moves between foreground and background.
-enum TekKidLifecycleTransition {
-  resumed,
-  backgrounded,
-}
+enum TekKidLifecycleTransition { resumed, backgrounded }
 
 /// Centralized app lifecycle observer that tracks foreground sessions and
 /// notifies SDK modules (Ads App Open, Analytics, Time Sync, Remote Config).
@@ -26,8 +24,8 @@ class AppLifecycleHub with WidgetsBindingObserver {
   AppLifecycleState _currentState = AppLifecycleState.resumed;
 
   AppLifecycleHub({DateTime Function()? nowProvider})
-      : _now = nowProvider ?? DateTime.now,
-        _sessionStartedAt = (nowProvider ?? DateTime.now)();
+    : _now = nowProvider ?? DateTime.now,
+      _sessionStartedAt = (nowProvider ?? DateTime.now)();
 
   /// Raw Flutter lifecycle state changes.
   Stream<AppLifecycleState> get states => _stateController.stream;

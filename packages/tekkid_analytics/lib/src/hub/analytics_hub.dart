@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:tekkid_core/tekkid_core.dart';
+
 import '../models/analytics_event.dart';
 import '../sinks/analytics_sink.dart';
 
@@ -17,10 +19,10 @@ class AnalyticsHub {
     TekKidLogger? logger,
     DateTime Function()? nowProvider,
     bool collectionEnabled = true,
-  })  : _sinks = List<AnalyticsSink>.from(sinks),
-        _logger = logger,
-        _now = nowProvider ?? DateTime.now,
-        _collectionEnabled = collectionEnabled;
+  }) : _sinks = List<AnalyticsSink>.from(sinks),
+       _logger = logger,
+       _now = nowProvider ?? DateTime.now,
+       _collectionEnabled = collectionEnabled;
 
   bool get collectionEnabled => _collectionEnabled;
 
@@ -104,9 +106,7 @@ class AnalyticsHub {
   }) async {
     if (!_collectionEnabled) return;
 
-    final merged = <String, Object>{
-      ..._superProperties,
-    };
+    final merged = <String, Object>{..._superProperties};
     for (final entry in parameters.entries) {
       final value = entry.value;
       if (value != null) {

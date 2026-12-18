@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:meta/meta.dart';
 import 'package:tekkid_core/tekkid_core.dart';
+
 import '../hub/analytics_hub.dart';
 import '../models/analytics_event.dart';
 
@@ -45,9 +47,9 @@ class AbTestManager {
     AnalyticsHub? analytics,
     TekKidLogger? logger,
     String? installIdOverride,
-  })  : _kv = kvStore,
-        _analytics = analytics,
-        _logger = logger {
+  }) : _kv = kvStore,
+       _analytics = analytics,
+       _logger = logger {
     _installId = installIdOverride ?? _loadOrCreateInstallId();
   }
 
@@ -60,8 +62,9 @@ class AbTestManager {
     }
     final rng = math.Random.secure();
     final bytes = List<int>.generate(16, (_) => rng.nextInt(256));
-    final generated =
-        bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final generated = bytes
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
     unawaited(_kv.setString(_installIdKey, generated, namespace: _namespace));
     return generated;
   }
@@ -88,13 +91,12 @@ class AbTestManager {
   }
 
   /// Resolves the active variant for [experimentId] and optionally logs exposure.
-  String getVariant(
-    String experimentId, {
-    bool recordExposure = true,
-  }) {
+  String getVariant(String experimentId, {bool recordExposure = true}) {
     final experiment = _experiments[experimentId];
-    final override =
-        _kv.getString('$_overridePrefix$experimentId', namespace: _namespace);
+    final override = _kv.getString(
+      '$_overridePrefix$experimentId',
+      namespace: _namespace,
+    );
     String variant;
     String source;
 
@@ -104,8 +106,10 @@ class AbTestManager {
     } else if (experiment == null || experiment.variants.isEmpty) {
       return experiment?.defaultVariant ?? 'control';
     } else {
-      final persisted =
-          _kv.getString('$_assignedPrefix$experimentId', namespace: _namespace);
+      final persisted = _kv.getString(
+        '$_assignedPrefix$experimentId',
+        namespace: _namespace,
+      );
       if (persisted != null && experiment.variants.contains(persisted)) {
         variant = persisted;
         source = 'persisted';
@@ -158,7 +162,10 @@ class AbTestManager {
     final hash = _fnv1a32('$_installId:${experiment.id}');
 
     if (weights != null && weights.length == variants.length) {
-      final totalWeight = weights.fold<int>(0, (sum, w) => sum + (w > 0 ? w : 0));
+      final totalWeight = weights.fold<int>(
+        0,
+        (sum, w) => sum + (w > 0 ? w : 0),
+      );
       if (totalWeight > 0) {
         final bucket = hash % totalWeight;
         var cursor = 0;

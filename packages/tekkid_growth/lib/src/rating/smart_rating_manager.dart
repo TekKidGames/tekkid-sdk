@@ -32,16 +32,13 @@ class SmartRatingManager {
     required KeyValueStore kvStore,
     this.policy = const SmartRatingPolicy(),
     DateTime Function()? nowProvider,
-  })  : _kv = kvStore,
-        _now = nowProvider ?? DateTime.now;
+  }) : _kv = kvStore,
+       _now = nowProvider ?? DateTime.now;
 
   bool get hasRated => _kv.getBool(_ratedKey, namespace: _ns) ?? false;
   int get promptCount => _kv.getInt(_promptCountKey, namespace: _ns) ?? 0;
 
-  bool shouldPrompt({
-    required int totalWins,
-    required int currentStreak,
-  }) {
+  bool shouldPrompt({required int totalWins, required int currentStreak}) {
     if (hasRated) return false;
     if (promptCount >= policy.maxPromptsLifetime) return false;
     if (totalWins < policy.minWins) return false;
@@ -49,8 +46,9 @@ class SmartRatingManager {
 
     final lastMs = _kv.getInt(_lastPromptMsKey, namespace: _ns);
     if (lastMs != null) {
-      final elapsed =
-          _now().difference(DateTime.fromMillisecondsSinceEpoch(lastMs));
+      final elapsed = _now().difference(
+        DateTime.fromMillisecondsSinceEpoch(lastMs),
+      );
       if (elapsed < policy.cooldownBetweenPrompts) {
         return false;
       }

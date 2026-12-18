@@ -4,8 +4,7 @@ import 'package:tekkid_growth/tekkid_growth.dart';
 
 void main() {
   group('PopupQueueManager', () {
-    test('drains popups sequentially by descending priority and respects max limit',
-        () async {
+    test('drains popups sequentially by descending priority and respects max limit', () async {
       final order = <String>[];
       final queue = PopupQueueManager(maxPopupsPerDrain: 2);
 
@@ -45,8 +44,7 @@ void main() {
       expect(queue.pendingCount, 1);
     });
 
-    test('defers drain during active flow lock and preserves queue without consuming suppression',
-        () async {
+    test('defers drain during active flow lock and preserves queue without consuming suppression', () async {
       final order = <String>[];
       var gateOpen = true;
       final queue = PopupQueueManager(
@@ -111,8 +109,7 @@ void main() {
       expect(queue.activeFlows, isEmpty);
     });
 
-    test('stopDrainAfterShow halts current drain leaving lower-priority items deferred',
-        () async {
+    test('stopDrainAfterShow halts current drain leaving lower-priority items deferred', () async {
       final shownOrder = <String>[];
       final queue = PopupQueueManager(maxPopupsPerDrain: 5);
 
@@ -142,8 +139,7 @@ void main() {
       expect(queue.pendingCount, 0);
     });
 
-    test('clearPresentationGate only clears matching gate identity and replaceExisting updates request',
-        () async {
+    test('clearPresentationGate only clears matching gate identity and replaceExisting updates request', () async {
       bool gateA() => true;
       bool gateB() => false;
 
@@ -153,11 +149,7 @@ void main() {
       queue.clearPresentationGate(gateA);
       var shownCount = 0;
       queue.enqueue(
-        PopupRequest(
-          id: 'p1',
-          priority: 10,
-          show: () async => shownCount++,
-        ),
+        PopupRequest(id: 'p1', priority: 10, show: () async => shownCount++),
       );
       expect(await queue.drain(), 0);
       expect(shownCount, 0);
@@ -188,8 +180,7 @@ void main() {
   });
 
   group('CampaignReminderManager', () {
-    test('enforces daily cap, campaign cap, entered-today suppression, cooldown, migration & persistence',
-        () async {
+    test('enforces daily cap, campaign cap, entered-today suppression, cooldown, migration & persistence', () async {
       // Use local-timezone mid-day times so todayLocalKey advances per day cleanly.
       var now = DateTime(2026, 12, 16, 10, 0);
       final kv = InMemoryKeyValueStore();
@@ -289,10 +280,7 @@ void main() {
     test('enforces win/streak thresholds, cooldown, and rated flag', () async {
       var now = DateTime.utc(2026, 12, 1, 12, 0);
       final kv = InMemoryKeyValueStore();
-      final rating = SmartRatingManager(
-        kvStore: kv,
-        nowProvider: () => now,
-      );
+      final rating = SmartRatingManager(kvStore: kv, nowProvider: () => now);
 
       expect(rating.shouldPrompt(totalWins: 2, currentStreak: 2), isFalse);
       expect(rating.shouldPrompt(totalWins: 3, currentStreak: 1), isFalse);

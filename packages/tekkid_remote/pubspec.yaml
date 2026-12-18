@@ -1,6 +1,6 @@
 name: tekkid_remote
 description: Unified Firebase Remote Config manager with local QA overrides and CDN+Fallback ZIP asset cache for TekKid SDK.
-version: 0.1.0
+version: 0.2.1
 publish_to: 'none'
 
 environment:

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:meta/meta.dart';
 import 'package:tekkid_core/tekkid_core.dart';
 
@@ -93,10 +94,10 @@ class CampaignReminderManager {
     DateTime Function()? nowProvider,
     String namespace = 'growth_campaigns',
     String storageKey = 'campaign_reminders_v1',
-  })  : _kv = kvStore,
-        _now = nowProvider ?? DateTime.now,
-        _namespace = namespace,
-        _storageKey = storageKey;
+  }) : _kv = kvStore,
+       _now = nowProvider ?? DateTime.now,
+       _namespace = namespace,
+       _storageKey = storageKey;
 
   /// Returns the current local calendar date formatted as `YYYY-MM-DD`.
   String todayLocalKey() {
@@ -135,11 +136,9 @@ class CampaignReminderManager {
   }
 
   Future<void> _persist(Map<String, CampaignReminderRecord> map) async {
-    final encoded = jsonEncode(
-      <String, dynamic>{
-        for (final entry in map.entries) entry.key: entry.value.toJson(),
-      },
-    );
+    final encoded = jsonEncode(<String, dynamic>{
+      for (final entry in map.entries) entry.key: entry.value.toJson(),
+    });
     await _kv.setString(_storageKey, encoded, namespace: _namespace);
   }
 
@@ -188,11 +187,8 @@ class CampaignReminderManager {
 
     if (policy.minCooldown > Duration.zero && record.lastShownAtMs != null) {
       final elapsed = _now().toUtc().difference(
-            DateTime.fromMillisecondsSinceEpoch(
-              record.lastShownAtMs!,
-              isUtc: true,
-            ),
-          );
+        DateTime.fromMillisecondsSinceEpoch(record.lastShownAtMs!, isUtc: true),
+      );
       if (elapsed < policy.minCooldown) {
         return false;
       }

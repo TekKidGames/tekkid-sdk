@@ -1,6 +1,6 @@
 name: tekkid_ads
 description: Ad mediation port, frequency capping, fullscreen ad coordination, App Open ads, and mock ads for TekKid SDK.
-version: 0.1.0
+version: 0.2.1
 publish_to: 'none'
 
 environment:

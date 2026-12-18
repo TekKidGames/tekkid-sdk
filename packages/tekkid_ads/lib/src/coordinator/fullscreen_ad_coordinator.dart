@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:tekkid_analytics/tekkid_analytics.dart';
 import 'package:tekkid_core/tekkid_core.dart';
+
 import '../models/ad_models.dart';
 
 /// Coordinates fullscreen ads (Interstitial, Rewarded, App Open) with:
@@ -33,14 +35,14 @@ class FullscreenAdCoordinator {
     DateTime Function()? nowProvider,
     AnalyticsHub? analytics,
     TekKidLogger? logger,
-  })  : _provider = provider,
-        _policy = policy,
-        _isNoAds = isNoAds ?? (() => false),
-        _canRequestAds = canRequestAds ?? (() => true),
-        _getCompletedGames = getCompletedGames ?? (() => 0),
-        _now = nowProvider ?? DateTime.now,
-        _analytics = analytics,
-        _logger = logger;
+  }) : _provider = provider,
+       _policy = policy,
+       _isNoAds = isNoAds ?? (() => false),
+       _canRequestAds = canRequestAds ?? (() => true),
+       _getCompletedGames = getCompletedGames ?? (() => 0),
+       _now = nowProvider ?? DateTime.now,
+       _analytics = analytics,
+       _logger = logger;
 
   AdsPolicyConfig get policy => _policy;
   bool get isShowingFullscreen => _isShowingFullscreen;

@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import '../consent/consent_coordinator.dart';
 import '../lifecycle/app_lifecycle_hub.dart';
 import '../logging/tek_kid_logger.dart';
@@ -10,11 +12,7 @@ import '../storage/tek_kid_database.dart';
 import '../time/server_time_service.dart';
 
 /// Deployment environment for TekKid SDK configuration and QA tooling.
-enum TekKidEnvironment {
-  development,
-  staging,
-  production,
-}
+enum TekKidEnvironment { development, staging, production }
 
 /// Immutable bootstrap configuration supplied by each TekKid game app.
 @immutable
@@ -101,8 +99,9 @@ class TekKidSdk {
     final logger = TekKidLogger(
       maxEntries: config.maxLogEntries,
       consoleOutput: config.enableDebugLogs,
-      minLevel:
-          config.enableDebugLogs ? TekKidLogLevel.debug : TekKidLogLevel.info,
+      minLevel: config.enableDebugLogs
+          ? TekKidLogLevel.debug
+          : TekKidLogLevel.info,
     );
 
     final resolvedKv = kvStore ?? await SharedPreferencesKeyValueStore.open();
@@ -115,10 +114,7 @@ class TekKidSdk {
       kvStore: resolvedKv,
       logger: logger,
     );
-    final consent = ConsentCoordinator(
-      port: consentPort,
-      logger: logger,
-    );
+    final consent = ConsentCoordinator(port: consentPort, logger: logger);
     final startup = StartupCoordinator(logger: logger);
 
     startup.registerTask(

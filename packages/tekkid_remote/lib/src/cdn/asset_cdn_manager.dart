@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:archive/archive.dart';
 import 'package:http/http.dart' as http;
 import 'package:tekkid_core/tekkid_core.dart';
@@ -36,9 +37,9 @@ class AssetCdnManager {
     http.Client? httpClient,
     TekKidLogger? logger,
     this.timeout = const Duration(seconds: 12),
-  })  : _httpClient = httpClient ?? http.Client(),
-        _ownsClient = httpClient == null,
-        _logger = logger;
+  }) : _httpClient = httpClient ?? http.Client(),
+       _ownsClient = httpClient == null,
+       _logger = logger;
 
   /// Resolves a relative asset path against [primaryBaseUri] and optional [fallbackBaseUri].
   List<Uri> resolveCandidates(String relativeOrAbsolutePath) {

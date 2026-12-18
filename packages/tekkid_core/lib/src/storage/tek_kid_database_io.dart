@@ -1,15 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
+
 import 'tek_kid_database.dart';
 
 /// Creates a SQLite-backed database on Android/iOS, or falls back to
 /// [InMemoryTekKidDatabase] on desktop/headless test VMs where sqflite
 /// native bindings are not registered.
-TekKidDatabase createPlatformTekKidDatabase({
-  String dbName = 'tekkid_sdk.db',
-}) {
+TekKidDatabase createPlatformTekKidDatabase({String dbName = 'tekkid_sdk.db'}) {
   if (Platform.isAndroid || Platform.isIOS) {
     return SqfliteTekKidDatabase(dbName: dbName);
   }
@@ -69,16 +69,12 @@ class SqfliteTekKidDatabase implements TekKidDatabase {
     int? updatedAtMs,
   }) async {
     final db = await _requireDb();
-    await db.insert(
-      _recordsTable,
-      {
-        'table_name': table,
-        'record_key': key,
-        'payload_json': jsonEncode(data),
-        'updated_at': updatedAtMs ?? DateTime.now().millisecondsSinceEpoch,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert(_recordsTable, {
+      'table_name': table,
+      'record_key': key,
+      'payload_json': jsonEncode(data),
+      'updated_at': updatedAtMs ?? DateTime.now().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   @override
@@ -95,10 +91,7 @@ class SqfliteTekKidDatabase implements TekKidDatabase {
   }
 
   @override
-  Future<List<TekKidRecord>> listRecords(
-    String table, {
-    int? limit,
-  }) async {
+  Future<List<TekKidRecord>> listRecords(String table, {int? limit}) async {
     final db = await _requireDb();
     final rows = await db.query(
       _recordsTable,
@@ -123,11 +116,7 @@ class SqfliteTekKidDatabase implements TekKidDatabase {
   @override
   Future<void> clearTable(String table) async {
     final db = await _requireDb();
-    await db.delete(
-      _recordsTable,
-      where: 'table_name = ?',
-      whereArgs: [table],
-    );
+    await db.delete(_recordsTable, where: 'table_name = ?', whereArgs: [table]);
   }
 
   @override

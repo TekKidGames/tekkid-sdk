@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:collection';
+
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+
 import '../models/analytics_event.dart';
 
 /// Pluggable destination for analytics events (Firebase, AppsFlyer, QA feed, custom).
@@ -93,8 +95,7 @@ class DebugAnalyticsSink implements AnalyticsSink {
 class FirebaseAnalyticsSink implements AnalyticsSink {
   final FirebaseAnalytics? _injected;
 
-  FirebaseAnalyticsSink({FirebaseAnalytics? analytics})
-      : _injected = analytics;
+  FirebaseAnalyticsSink({FirebaseAnalytics? analytics}) : _injected = analytics;
 
   @override
   String get id => 'firebase_analytics';
@@ -110,7 +111,9 @@ class FirebaseAnalyticsSink implements AnalyticsSink {
   static Map<String, Object> sanitizeParameters(Map<String, Object> input) {
     final result = <String, Object>{};
     for (final entry in input.entries) {
-      final key = entry.key.length > 40 ? entry.key.substring(0, 40) : entry.key;
+      final key = entry.key.length > 40
+          ? entry.key.substring(0, 40)
+          : entry.key;
       final value = entry.value;
       if (value is String) {
         result[key] = value.length > 100 ? value.substring(0, 100) : value;

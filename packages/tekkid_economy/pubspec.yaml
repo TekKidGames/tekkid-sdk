@@ -1,6 +1,6 @@
 name: tekkid_economy
 description: Unified inventory, currency ledger, IAP order history, and reward bundle distribution for TekKid SDK.
-version: 0.1.0
+version: 0.2.1
 publish_to: 'none'
 
 environment:

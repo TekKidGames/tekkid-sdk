@@ -1,6 +1,8 @@
 import 'package:meta/meta.dart';
+
 import 'tek_kid_database_stub.dart'
-    if (dart.library.io) 'tek_kid_database_io.dart' as impl;
+    if (dart.library.io) 'tek_kid_database_io.dart'
+    as impl;
 
 /// A single structured JSON record persisted in [TekKidDatabase].
 @immutable
@@ -40,10 +42,7 @@ abstract class TekKidDatabase {
   Future<TekKidRecord?> getRecord(String table, String key);
 
   /// Returns records ordered by `updatedAtMs` descending.
-  Future<List<TekKidRecord>> listRecords(
-    String table, {
-    int? limit,
-  });
+  Future<List<TekKidRecord>> listRecords(String table, {int? limit});
 
   Future<void> deleteRecord(String table, String key);
 
@@ -56,9 +55,7 @@ abstract class TekKidDatabase {
 ///
 /// On Android/iOS this returns a `sqflite`-backed store; on Web it returns
 /// [InMemoryTekKidDatabase].
-TekKidDatabase createDefaultTekKidDatabase({
-  String dbName = 'tekkid_sdk.db',
-}) =>
+TekKidDatabase createDefaultTekKidDatabase({String dbName = 'tekkid_sdk.db'}) =>
     impl.createPlatformTekKidDatabase(dbName: dbName);
 
 /// Pure Dart in-memory [TekKidDatabase] used on Web and in unit tests.
@@ -102,10 +99,7 @@ class InMemoryTekKidDatabase implements TekKidDatabase {
   }
 
   @override
-  Future<List<TekKidRecord>> listRecords(
-    String table, {
-    int? limit,
-  }) async {
+  Future<List<TekKidRecord>> listRecords(String table, {int? limit}) async {
     _ensureOpen();
     final bucket = _tables[table];
     if (bucket == null || bucket.isEmpty) return const [];

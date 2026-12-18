@@ -8,7 +8,7 @@ Modular, clean-room Flutter studio SDK for **TekKidGames** covering app startup,
 | :--- | :--- | :--- |
 | `tekkid_core` | Phased startup pipeline, app lifecycle/session hub, UTC server-time sync, hybrid storage (`SharedPreferences` + SQLite `sqflite` on Mobile / InMemory on Web), privacy consent coordinator, ring-buffered logger | `TekKidSdk`, `StartupCoordinator`, `AppLifecycleHub`, `ServerTimeService`, `KeyValueStore`, `TekKidDatabase`, `ConsentCoordinator`, `TekKidLogger` |
 | `tekkid_analytics` | Multi-sink analytics dispatcher with super properties, Crashlytics global handlers & breadcrumbs, deterministic A/B testing | `AnalyticsHub`, `FirebaseAnalyticsSink`, `DebugAnalyticsSink`, `FirebaseCrashReporter`, `AbTestManager` |
-| `tekkid_ads` | Ad provider port (AdMob / AppLovin MAX / Mock), mutual-exclusion fullscreen coordinator, FTUE & frequency capping, App Open ads | `AdProviderPort`, `MockAdProvider`, `FullscreenAdCoordinator`, `AdsPolicyConfig` |
+| `tekkid_ads` | Ad provider port (AdMob / Mock; AppLovin MAX planned), mutual-exclusion fullscreen coordinator, FTUE & frequency capping, App Open ads | `AdProviderPort`, `MockAdProvider`, `FullscreenAdCoordinator`, `AdsPolicyConfig` |
 | `tekkid_economy` | Persistent SKU balances, atomic reward bundles, audit ledger, IAP order history | `InventoryManager`, `RewardBundle`, `LedgerEntry`, `OrderRecord` |
 | `tekkid_remote` | Unified Firebase Remote Config with local QA overrides, primary+fallback CDN downloader, safe ZIP bundle extractor | `RemoteConfigManager`, `AssetCdnManager` |
 | `tekkid_growth` | Priority-ordered sequential popup queue with flow locks & suppression, campaign reminder cadence engine, smart Rate-Us eligibility engine | `PopupQueueManager`, `PopupRequest`, `CampaignReminderManager`, `CampaignReminderPolicy`, `SmartRatingManager` |
@@ -24,7 +24,7 @@ git ls-remote --tags https://github.com/TekKidGames/tekkid-sdk.git v0.1.0^{}
 
 > **Why commit-SHA pinning?** Inside `tekkid-sdk`, sibling packages reference each other with relative `path: ../tekkid_*` dependencies for clean monorepo testing. When Dart `pub` resolves a `git:` dependency, it converts those internal relative paths to the resolved 40-char commit SHA. Pinning the exact commit SHA of the release tag ensures every direct and transitive reference matches identically.
 
-Add the packages you need via Git dependencies pinned to that SHA (e.g. `v0.1.0` = `cf34ee4aacdb4dadec2ff8afb76448ad17122a43`):
+Add the packages you need via Git dependencies pinned to that SHA (e.g. `v0.2.0` = `87490a85481d1b3f625475069c2a8a6eb8360e9c`):
 
 ```yaml
 dependencies:
@@ -32,37 +32,37 @@ dependencies:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_core
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_analytics:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_analytics
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_ads:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_ads
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_economy:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_economy
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_remote:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_remote
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_growth:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_growth
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
   tekkid_qa:
     git:
       url: https://github.com/TekKidGames/tekkid-sdk.git
       path: packages/tekkid_qa
-      ref: cf34ee4aacdb4dadec2ff8afb76448ad17122a43 # v0.1.0
+      ref: 87490a85481d1b3f625475069c2a8a6eb8360e9c # v0.2.0
 ```
 
 ### Quick Bootstrap

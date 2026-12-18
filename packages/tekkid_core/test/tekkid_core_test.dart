@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -92,27 +93,36 @@ void main() {
       expect(kv.getBool('k1', namespace: 'economy'), isTrue);
     });
 
-    test('InMemoryTekKidDatabase stores, queries by recency, and deletes', () async {
-      final db = InMemoryTekKidDatabase();
-      await db.open();
+    test(
+      'InMemoryTekKidDatabase stores, queries by recency, and deletes',
+      () async {
+        final db = InMemoryTekKidDatabase();
+        await db.open();
 
-      await db.putRecord('orders', 'ord_1', {'sku': 'remove_ads'}, updatedAtMs: 100);
-      await db.putRecord('orders', 'ord_2', {'sku': 'coins_500'}, updatedAtMs: 200);
-      await db.putRecord('orders', 'ord_3', {'sku': 'beginner'}, updatedAtMs: 150);
+        await db.putRecord('orders', 'ord_1', {
+          'sku': 'remove_ads',
+        }, updatedAtMs: 100);
+        await db.putRecord('orders', 'ord_2', {
+          'sku': 'coins_500',
+        }, updatedAtMs: 200);
+        await db.putRecord('orders', 'ord_3', {
+          'sku': 'beginner',
+        }, updatedAtMs: 150);
 
-      final single = await db.getRecord('orders', 'ord_2');
-      expect(single?.data['sku'], 'coins_500');
+        final single = await db.getRecord('orders', 'ord_2');
+        expect(single?.data['sku'], 'coins_500');
 
-      final recent = await db.listRecords('orders', limit: 2);
-      expect(recent.map((r) => r.key).toList(), ['ord_2', 'ord_3']);
+        final recent = await db.listRecords('orders', limit: 2);
+        expect(recent.map((r) => r.key).toList(), ['ord_2', 'ord_3']);
 
-      await db.deleteRecord('orders', 'ord_2');
-      expect(await db.getRecord('orders', 'ord_2'), isNull);
+        await db.deleteRecord('orders', 'ord_2');
+        expect(await db.getRecord('orders', 'ord_2'), isNull);
 
-      await db.clearTable('orders');
-      expect(await db.listRecords('orders'), isEmpty);
-      await db.close();
-    });
+        await db.clearTable('orders');
+        expect(await db.listRecords('orders'), isEmpty);
+        await db.close();
+      },
+    );
   });
 
   group('ServerTimeService', () {

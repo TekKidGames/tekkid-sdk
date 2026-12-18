@@ -23,6 +23,9 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed packages
+
       - name: Verify all SDK packages
         run: |
           set -e

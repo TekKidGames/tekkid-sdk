@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:tekkid_core/tekkid_core.dart';
+
 import '../models/economy_models.dart';
 
 /// Unified inventory, currency balance, and audit ledger backed by
@@ -22,9 +24,9 @@ class InventoryManager {
     required TekKidDatabase database,
     TekKidLogger? logger,
     DateTime Function()? nowProvider,
-  })  : _db = database,
-        _logger = logger,
-        _now = nowProvider ?? DateTime.now;
+  }) : _db = database,
+       _logger = logger,
+       _now = nowProvider ?? DateTime.now;
 
   Stream<Map<String, int>> get balanceStream => _balanceController.stream;
 
@@ -46,11 +48,7 @@ class InventoryManager {
   }
 
   /// Grants [amount] (> 0) of [sku] and writes an audit [LedgerEntry].
-  Future<int> grant(
-    String sku,
-    int amount, {
-    required String source,
-  }) async {
+  Future<int> grant(String sku, int amount, {required String source}) async {
     if (amount <= 0) return balanceOf(sku);
     final next = balanceOf(sku) + amount;
     await _persistDelta(sku, delta: amount, nextBalance: next, source: source);
@@ -58,11 +56,7 @@ class InventoryManager {
   }
 
   /// Spends [amount] (> 0) of [sku] if balance is sufficient.
-  Future<bool> spend(
-    String sku,
-    int amount, {
-    required String source,
-  }) async {
+  Future<bool> spend(String sku, int amount, {required String source}) async {
     if (amount <= 0) return true;
     final current = balanceOf(sku);
     if (current < amount) return false;
@@ -100,12 +94,16 @@ class InventoryManager {
 
   Future<List<LedgerEntry>> recentLedger({int limit = 50}) async {
     final rows = await _db.listRecords(_ledgerTable, limit: limit);
-    return rows.map((r) => LedgerEntry.fromJson(r.data)).toList(growable: false);
+    return rows
+        .map((r) => LedgerEntry.fromJson(r.data))
+        .toList(growable: false);
   }
 
   Future<List<OrderRecord>> recentOrders({int limit = 50}) async {
     final rows = await _db.listRecords(_ordersTable, limit: limit);
-    return rows.map((r) => OrderRecord.fromJson(r.data)).toList(growable: false);
+    return rows
+        .map((r) => OrderRecord.fromJson(r.data))
+        .toList(growable: false);
   }
 
   Future<void> _persistDelta(
@@ -116,12 +114,10 @@ class InventoryManager {
   }) async {
     final ts = _now().millisecondsSinceEpoch;
     _balances[sku] = nextBalance;
-    await _db.putRecord(
-      _inventoryTable,
-      sku,
-      {'sku': sku, 'balance': nextBalance},
-      updatedAtMs: ts,
-    );
+    await _db.putRecord(_inventoryTable, sku, {
+      'sku': sku,
+      'balance': nextBalance,
+    }, updatedAtMs: ts);
 
     _seq += 1;
     final entry = LedgerEntry(

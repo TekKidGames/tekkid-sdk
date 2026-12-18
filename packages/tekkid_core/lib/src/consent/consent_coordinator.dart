@@ -1,15 +1,11 @@
 import 'dart:async';
+
 import 'package:meta/meta.dart';
+
 import '../logging/tek_kid_logger.dart';
 
 /// Privacy consent state (GDPR / EEA UMP / iOS ATT).
-enum ConsentStatus {
-  unknown,
-  notRequired,
-  required,
-  obtained,
-  denied,
-}
+enum ConsentStatus { unknown, notRequired, required, obtained, denied }
 
 /// Snapshot of current privacy consent decisions.
 @immutable
@@ -49,9 +45,7 @@ abstract class ConsentPort {
 class NoOpConsentPort implements ConsentPort {
   final ConsentSnapshot snapshot;
 
-  const NoOpConsentPort({
-    this.snapshot = ConsentSnapshot.grantedByDefault,
-  });
+  const NoOpConsentPort({this.snapshot = ConsentSnapshot.grantedByDefault});
 
   @override
   Future<ConsentSnapshot> gatherConsent() async => snapshot;
@@ -70,11 +64,9 @@ class ConsentCoordinator {
   ConsentSnapshot _current = ConsentSnapshot.unknown;
   bool _initialized = false;
 
-  ConsentCoordinator({
-    ConsentPort? port,
-    TekKidLogger? logger,
-  })  : _port = port ?? const NoOpConsentPort(),
-        _logger = logger;
+  ConsentCoordinator({ConsentPort? port, TekKidLogger? logger})
+    : _port = port ?? const NoOpConsentPort(),
+      _logger = logger;
 
   ConsentSnapshot get current => _current;
   bool get isInitialized => _initialized;

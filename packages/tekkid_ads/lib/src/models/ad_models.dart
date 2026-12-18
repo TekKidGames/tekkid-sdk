@@ -1,12 +1,7 @@
 import 'package:meta/meta.dart';
 
 /// Supported ad formats across mediation providers.
-enum TekKidAdFormat {
-  banner,
-  interstitial,
-  rewarded,
-  appOpen,
-}
+enum TekKidAdFormat { banner, interstitial, rewarded, appOpen }
 
 /// Revenue and impression payload emitted when an ad displays.
 @immutable
@@ -94,21 +89,27 @@ class MockAdProvider implements AdProviderPort {
 
   @override
   Future<bool> showInterstitial({required String placement}) async {
-    if (simulatedDelay > Duration.zero) await Future<void>.delayed(simulatedDelay);
+    if (simulatedDelay > Duration.zero) {
+      await Future<void>.delayed(simulatedDelay);
+    }
     shownLog.add('interstitial:$placement');
     return interstitialSucceeds;
   }
 
   @override
   Future<bool> showRewarded({required String placement}) async {
-    if (simulatedDelay > Duration.zero) await Future<void>.delayed(simulatedDelay);
+    if (simulatedDelay > Duration.zero) {
+      await Future<void>.delayed(simulatedDelay);
+    }
     shownLog.add('rewarded:$placement');
     return rewardedSucceeds;
   }
 
   @override
   Future<bool> showAppOpen({required String placement}) async {
-    if (simulatedDelay > Duration.zero) await Future<void>.delayed(simulatedDelay);
+    if (simulatedDelay > Duration.zero) {
+      await Future<void>.delayed(simulatedDelay);
+    }
     shownLog.add('app_open:$placement');
     return appOpenSucceeds;
   }

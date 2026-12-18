@@ -71,11 +71,7 @@ class _HealthTab extends StatelessWidget {
   final AbTestManager? abTest;
   final RemoteConfigManager? remoteConfig;
 
-  const _HealthTab({
-    required this.sdk,
-    this.abTest,
-    this.remoteConfig,
-  });
+  const _HealthTab({required this.sdk, this.abTest, this.remoteConfig});
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +102,10 @@ class _HealthTab extends StatelessWidget {
         final (label, value) = rows[index];
         return ListTile(
           dense: true,
-          title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+          title: Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
           trailing: Text(value),
         );
       },
@@ -137,7 +136,10 @@ class _AnalyticsTab extends StatelessWidget {
         final ev = events[i];
         return ListTile(
           dense: true,
-          title: Text(ev.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+          title: Text(
+            ev.name,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
           subtitle: Text('${ev.parameters}'),
         );
       },

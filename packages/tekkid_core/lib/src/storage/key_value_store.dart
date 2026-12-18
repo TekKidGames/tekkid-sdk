@@ -3,7 +3,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Namespaced key-value storage contract shared by TekKid SDK packages.
 abstract class KeyValueStore {
   String? getString(String key, {String namespace = 'default'});
-  Future<void> setString(String key, String value, {String namespace = 'default'});
+  Future<void> setString(
+    String key,
+    String value, {
+    String namespace = 'default',
+  });
 
   int? getInt(String key, {String namespace = 'default'});
   Future<void> setInt(String key, int value, {String namespace = 'default'});
@@ -12,7 +16,11 @@ abstract class KeyValueStore {
   Future<void> setBool(String key, bool value, {String namespace = 'default'});
 
   double? getDouble(String key, {String namespace = 'default'});
-  Future<void> setDouble(String key, double value, {String namespace = 'default'});
+  Future<void> setDouble(
+    String key,
+    double value, {
+    String namespace = 'default',
+  });
 
   List<String>? getStringList(String key, {String namespace = 'default'});
   Future<void> setStringList(

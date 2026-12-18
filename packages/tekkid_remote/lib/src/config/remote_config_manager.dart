@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:tekkid_core/tekkid_core.dart';
@@ -18,7 +19,7 @@ class FirebaseRemoteConfigBackend implements RemoteConfigBackend {
   final FirebaseRemoteConfig? _injected;
 
   FirebaseRemoteConfigBackend({FirebaseRemoteConfig? instance})
-      : _injected = instance;
+    : _injected = instance;
 
   FirebaseRemoteConfig? get _client {
     if (_injected != null) return _injected;
@@ -62,9 +63,7 @@ class FirebaseRemoteConfigBackend implements RemoteConfigBackend {
   Map<String, Object?> getAll() {
     final client = _client;
     if (client == null) return const {};
-    return {
-      for (final e in client.getAll().entries) e.key: e.value.asString(),
-    };
+    return {for (final e in client.getAll().entries) e.key: e.value.asString()};
   }
 }
 
@@ -73,13 +72,12 @@ class InMemoryRemoteConfigBackend implements RemoteConfigBackend {
   final Map<String, Object?> values;
 
   InMemoryRemoteConfigBackend([Map<String, Object?>? initial])
-      : values = Map<String, Object?>.from(initial ?? const {});
+    : values = Map<String, Object?>.from(initial ?? const {});
 
   @override
   Future<bool> fetchAndActivate({
     Duration minimumFetchInterval = Duration.zero,
-  }) async =>
-      true;
+  }) async => true;
 
   @override
   String? getString(String key) => values[key]?.toString();
@@ -129,10 +127,10 @@ class RemoteConfigManager {
     required KeyValueStore kvStore,
     Map<String, Object?> defaults = const {},
     TekKidLogger? logger,
-  })  : _backend = backend ?? FirebaseRemoteConfigBackend(),
-        _kv = kvStore,
-        _defaults = Map<String, Object?>.from(defaults),
-        _logger = logger;
+  }) : _backend = backend ?? FirebaseRemoteConfigBackend(),
+       _kv = kvStore,
+       _defaults = Map<String, Object?>.from(defaults),
+       _logger = logger;
 
   Future<bool> refresh({
     Duration minimumFetchInterval = const Duration(minutes: 15),

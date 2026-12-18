@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../logging/tek_kid_logger.dart';
 import '../storage/key_value_store.dart';
 
@@ -50,11 +52,11 @@ class ServerTimeService {
     DateTime Function()? deviceNowUtc,
     this.skewThreshold = const Duration(minutes: 2),
     this.requestTimeout = const Duration(seconds: 5),
-  })  : _httpClient = httpClient ?? http.Client(),
-        _ownsClient = httpClient == null,
-        _kv = kvStore,
-        _logger = logger,
-        _deviceNowUtc = deviceNowUtc ?? (() => DateTime.now().toUtc()) {
+  }) : _httpClient = httpClient ?? http.Client(),
+       _ownsClient = httpClient == null,
+       _kv = kvStore,
+       _logger = logger,
+       _deviceNowUtc = deviceNowUtc ?? (() => DateTime.now().toUtc()) {
     _restorePersistedOffset();
   }
 
@@ -85,8 +87,10 @@ class ServerTimeService {
     }
     final savedSyncedMs = kv.getInt(_lastSyncedKey, namespace: _kvNamespace);
     if (savedSyncedMs != null) {
-      _lastSyncedAtUtc =
-          DateTime.fromMillisecondsSinceEpoch(savedSyncedMs, isUtc: true);
+      _lastSyncedAtUtc = DateTime.fromMillisecondsSinceEpoch(
+        savedSyncedMs,
+        isUtc: true,
+      );
     }
   }
 
@@ -126,8 +130,9 @@ class ServerTimeService {
         return false;
       }
 
-      final estimatedServerNow =
-          serverUtc.add(Duration(milliseconds: rttHalfMs));
+      final estimatedServerNow = serverUtc.add(
+        Duration(milliseconds: rttHalfMs),
+      );
       _clockOffset = estimatedServerNow.difference(finishedAt);
       _lastSyncedAtUtc = estimatedServerNow;
       _hasSyncedThisRun = true;
@@ -181,7 +186,8 @@ class ServerTimeService {
   }
 
   DateTime? _parseJsonTimestamp(Map<String, dynamic> map) {
-    final raw = map['timestamp'] ??
+    final raw =
+        map['timestamp'] ??
         map['server_time'] ??
         map['time'] ??
         map['utc'] ??

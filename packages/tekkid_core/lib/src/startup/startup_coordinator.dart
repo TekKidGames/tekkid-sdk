@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:meta/meta.dart';
+
 import '../logging/tek_kid_logger.dart';
 
 /// Ordered startup phases modeled after studio-grade mobile boot pipelines.
@@ -99,11 +101,11 @@ class StartupCoordinator {
       _backgroundCompleter?.future ?? Future<void>.value();
 
   StartupReport get report => StartupReport(
-        criticalDuration: _criticalDuration,
-        firstPlayableDuration: _firstPlayableDuration,
-        totalDuration: _totalDuration,
-        results: results,
-      );
+    criticalDuration: _criticalDuration,
+    firstPlayableDuration: _firstPlayableDuration,
+    totalDuration: _totalDuration,
+    results: results,
+  );
 
   /// Runs [StartupPhase.critical] tasks sequentially so dependencies are ready.
   Future<void> runCritical() async {

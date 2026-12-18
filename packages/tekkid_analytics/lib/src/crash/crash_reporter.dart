@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -121,7 +122,7 @@ class FirebaseCrashReporter implements CrashReporter {
   final FirebaseCrashlytics? _injected;
 
   FirebaseCrashReporter({FirebaseCrashlytics? crashlytics})
-      : _injected = crashlytics;
+    : _injected = crashlytics;
 
   FirebaseCrashlytics? get _client {
     if (_injected != null) return _injected;
@@ -138,12 +139,7 @@ class FirebaseCrashReporter implements CrashReporter {
   }) async {
     final client = _client;
     if (client == null) return;
-    await client.recordError(
-      exception,
-      stack,
-      reason: reason,
-      fatal: fatal,
-    );
+    await client.recordError(exception, stack, reason: reason, fatal: fatal);
   }
 
   @override

@@ -1,6 +1,6 @@
 name: tekkid_core
 description: Core runtime foundation for TekKid SDK (startup pipeline, lifecycle, server time sync, hybrid storage, consent, logging).
-version: 0.1.0
+version: 0.2.1
 publish_to: 'none'
 
 environment:

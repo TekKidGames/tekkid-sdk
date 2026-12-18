@@ -9,52 +9,54 @@ void main() {
     await TekKidSdk.resetForTesting();
   });
 
-  testWidgets('TekKidQaPanel renders Health, Analytics, Logs, and Actions tabs',
-      (tester) async {
-    final sdk = await TekKidSdk.initialize(
-      config: const TekKidConfig(
-        appId: 'qa_test_game',
-        attachLifecycleObserver: false,
-        enableDebugLogs: false,
-      ),
-      kvStore: InMemoryKeyValueStore(),
-      database: InMemoryTekKidDatabase(),
-      consentPort: const NoOpConsentPort(),
-    );
-
-    final sink = DebugAnalyticsSink();
-    final hub = AnalyticsHub(sinks: [sink]);
-    await hub.logEvent(TekKidStandardEvents.appOpen);
-
-    var actionRan = false;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: TekKidQaPanel(
-          sdk: sdk,
-          analyticsSink: sink,
-          customActions: [
-            TekKidQaAction(
-              label: 'Trigger Test Win',
-              onTap: () async => actionRan = true,
-            ),
-          ],
+  testWidgets(
+    'TekKidQaPanel renders Health, Analytics, Logs, and Actions tabs',
+    (tester) async {
+      final sdk = await TekKidSdk.initialize(
+        config: const TekKidConfig(
+          appId: 'qa_test_game',
+          attachLifecycleObserver: false,
+          enableDebugLogs: false,
         ),
-      ),
-    );
+        kvStore: InMemoryKeyValueStore(),
+        database: InMemoryTekKidDatabase(),
+        consentPort: const NoOpConsentPort(),
+      );
 
-    expect(find.text('TekKid QA • qa_test_game'), findsOneWidget);
-    expect(find.text('qa_test_game'), findsOneWidget);
+      final sink = DebugAnalyticsSink();
+      final hub = AnalyticsHub(sinks: [sink]);
+      await hub.logEvent(TekKidStandardEvents.appOpen);
 
-    await tester.tap(find.text('Analytics'));
-    await tester.pumpAndSettle();
-    expect(find.text(TekKidStandardEvents.appOpen), findsOneWidget);
+      var actionRan = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: TekKidQaPanel(
+            sdk: sdk,
+            analyticsSink: sink,
+            customActions: [
+              TekKidQaAction(
+                label: 'Trigger Test Win',
+                onTap: () async => actionRan = true,
+              ),
+            ],
+          ),
+        ),
+      );
 
-    await tester.tap(find.text('Actions'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Trigger Test Win'));
-    await tester.pump();
-    expect(actionRan, isTrue);
+      expect(find.text('TekKid QA • qa_test_game'), findsOneWidget);
+      expect(find.text('qa_test_game'), findsOneWidget);
 
-    await sink.dispose();
-  });
+      await tester.tap(find.text('Analytics'));
+      await tester.pumpAndSettle();
+      expect(find.text(TekKidStandardEvents.appOpen), findsOneWidget);
+
+      await tester.tap(find.text('Actions'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Trigger Test Win'));
+      await tester.pump();
+      expect(actionRan, isTrue);
+
+      await sink.dispose();
+    },
+  );
 }

@@ -48,14 +48,15 @@ class PopupQueueManager {
     this.maxPopupsPerDrain = 3,
     bool Function()? canPresent,
     TekKidLogger? logger,
-  })  : _canPresent = canPresent,
-        _logger = logger;
+  }) : _canPresent = canPresent,
+       _logger = logger;
 
   bool get isShowing => _isShowing;
   bool get hasActiveFlow => _activeFlows.isNotEmpty;
   bool get isBusy => _isShowing || _activeFlows.isNotEmpty;
   int get pendingCount => _queue.length;
-  Set<String> get shownThisSession => Set<String>.unmodifiable(_shownThisSession);
+  Set<String> get shownThisSession =>
+      Set<String>.unmodifiable(_shownThisSession);
   Set<String> get activeFlows => Set<String>.unmodifiable(_activeFlows);
   Set<String> get suppressedTagsOnce =>
       Set<String>.unmodifiable(_suppressedTagsOnce);
@@ -153,10 +154,7 @@ class PopupQueueManager {
       return 0;
     }
     if (hasActiveFlow) {
-      _logger?.debug(
-        'PopupQueue',
-        'Drain deferred: activeFlows=$_activeFlows',
-      );
+      _logger?.debug('PopupQueue', 'Drain deferred: activeFlows=$_activeFlows');
       return 0;
     }
     if (_canPresent != null && !_canPresent!()) {
